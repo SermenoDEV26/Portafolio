@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+@mixin respond-below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  @include respond-below($bp-tablet) {
+    padding-inline: 1.25rem;
+  }
+}
+
+@mixin dark-card($hoverable: true) {
+  background-color: $surface-card;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+  transition: border-color $transition-fast, transform $transition-fast;
+
+  @if $hoverable {
+    &:hover {
+      border-color: $border-accent-hover;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  font-family: $font-body;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+  text-decoration: none;
+  white-space: nowrap;
+}

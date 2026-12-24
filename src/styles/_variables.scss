@@ -1,0 +1,40 @@
+// Paleta base (modo oscuro técnico)
+$bg-primary: #0a0b0e;
+$bg-section-alt: #111318;
+$surface-card: #13151b;
+$surface-elevated: #191c24;
+
+// Bordes y divisores
+$border-subtle: #222630;
+$border-nav: #1f222a;
+$border-accent-hover: rgba(204, 255, 0, 0.45);
+
+// Acento único
+$accent-lime: #ccff00;
+$accent-lime-hover: #d9ff3d;
+$accent-lime-soft: rgba(204, 255, 0, 0.1);
+
+// Tipografía y texto
+$text-primary: #ffffff;
+$text-secondary: #9ca3af;
+$text-muted: #6b7280;
+
+// Fuentes
+$font-display: 'Barlow Condensed', sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+// Layout y radios
+$container-max: 1200px;
+$navbar-height: 72px;
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+
+// Transiciones
+$transition-fast: 0.2s ease;
+
+// Breakpoints
+$bp-mobile: 576px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;

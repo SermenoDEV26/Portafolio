@@ -1,0 +1,90 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'reset';
+
+.container {
+  @include container;
+}
+
+.section {
+  padding-block: 5.5rem;
+  background-color: $bg-primary;
+
+  &--alt {
+    background-color: $bg-section-alt;
+  }
+
+  @include respond-below($bp-tablet) {
+    padding-block: 4rem;
+  }
+}
+
+.section-header {
+  margin-bottom: 3rem;
+
+  &--center {
+    text-align: center;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $accent-lime;
+    margin-bottom: 0.5rem;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: $text-primary;
+
+    span {
+      color: $accent-lime;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 0.75rem;
+    max-width: 600px;
+    color: $text-secondary;
+    font-size: 0.95rem;
+
+    .section-header--center & {
+      margin-inline: auto;
+    }
+  }
+}
+
+.btn {
+  @include button-base;
+
+  &--primary {
+    background-color: $accent-lime;
+    color: $bg-primary;
+    border: 1px solid $accent-lime;
+
+    &:hover {
+      background-color: $accent-lime-hover;
+      border-color: $accent-lime-hover;
+      transform: translateY(-1px);
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    color: $accent-lime;
+    border: 1px solid $accent-lime;
+
+    &:hover {
+      background-color: $accent-lime-soft;
+      transform: translateY(-1px);
+    }
+  }
+}
