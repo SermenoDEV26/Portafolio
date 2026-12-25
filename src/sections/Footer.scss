@@ -1,0 +1,55 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.footer {
+  background-color: $bg-primary;
+  border-top: 1px solid $border-nav;
+  padding-block: 1.75rem;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    @include respond-below($bp-tablet) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__copy {
+    font-size: 0.84rem;
+    color: $text-muted;
+
+    span {
+      color: $text-secondary;
+      font-weight: 500;
+    }
+  }
+
+  &__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $text-secondary;
+    transition: color $transition-fast;
+
+    svg {
+      color: $accent-lime;
+      transition: transform $transition-fast;
+    }
+
+    &:hover {
+      color: $text-primary;
+
+      svg {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
