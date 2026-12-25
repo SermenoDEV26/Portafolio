@@ -4,6 +4,7 @@ import { Navbar } from './sections/Navbar';
 import { Hero } from './sections/Hero';
 import { Projects } from './sections/Projects';
 import { Specialties } from './sections/Specialties';
+import { Experience } from './sections/Experience';
 
 function App() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
@@ -18,6 +19,7 @@ function App() {
           onCategoryChange={setActiveCategory}
         />
         <Specialties onSelectCategory={setActiveCategory} />
+        <Experience />
       </main>
     </>
   );

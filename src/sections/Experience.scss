@@ -1,0 +1,284 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.experience {
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+
+    @include respond-below($bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+
+  &__left,
+  &__right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: $accent-lime;
+
+    h3 {
+      font-family: $font-mono;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $text-primary;
+    }
+  }
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-left: 1.75rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background-color: $border-subtle;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__node {
+    position: absolute;
+    left: -1.75rem;
+    top: 1.45rem;
+    width: 11px;
+    height: 11px;
+    background-color: $accent-lime;
+    border: 2px solid $bg-section-alt;
+    border-radius: 2px;
+  }
+
+  &__card {
+    @include dark-card($hoverable: true);
+    padding: 1.5rem;
+
+    @include respond-below($bp-tablet) {
+      padding: 1.25rem;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    @include respond-below($bp-tablet) {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+
+  &__role {
+    font-family: $font-display;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: $text-primary;
+  }
+
+  &__org {
+    font-size: 0.9rem;
+    color: $text-secondary;
+    margin-top: 0.2rem;
+  }
+
+  &__period {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $accent-lime;
+    background-color: $accent-lime-soft;
+    border: 1px solid rgba(204, 255, 0, 0.25);
+    padding: 0.25rem 0.6rem;
+    border-radius: $radius-sm;
+    white-space: nowrap;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  &__highlight {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #d1d5db;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: $accent-lime;
+    }
+  }
+}
+
+.soft-skills-card {
+  @include dark-card($hoverable: false);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $accent-lime;
+    margin-bottom: 0.5rem;
+  }
+
+  &__languages {
+    font-size: 0.92rem;
+    color: $text-secondary;
+  }
+
+  &__divider {
+    height: 1px;
+    background-color: $border-subtle;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__chip {
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    color: $text-primary;
+    background-color: $bg-primary;
+    border: 1px solid $border-subtle;
+    padding: 0.3rem 0.65rem;
+    border-radius: $radius-sm;
+  }
+}
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.education-card {
+  @include dark-card($hoverable: true);
+  padding: 1.4rem;
+
+  &__period {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: $accent-lime;
+    margin-bottom: 0.45rem;
+  }
+
+  &__degree {
+    font-family: $font-display;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: $text-primary;
+    margin-bottom: 0.25rem;
+  }
+
+  &__institution {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #d1d5db;
+    margin-bottom: 0.55rem;
+  }
+
+  &__detail {
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+}
+
+.cv-callout {
+  @include dark-card($hoverable: false);
+  position: relative;
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  border-color: rgba(204, 255, 0, 0.28);
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $accent-lime;
+    background-color: $accent-lime-soft;
+    border: 1px solid rgba(204, 255, 0, 0.25);
+    border-radius: $radius-md;
+  }
+
+  &__eyebrow {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: $accent-lime;
+    margin-bottom: 0.3rem;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: $text-primary;
+    margin-bottom: 0.4rem;
+  }
+
+  &__text {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+
+  &__btn {
+    width: 100%;
+  }
+}
