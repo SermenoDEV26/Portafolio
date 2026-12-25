@@ -3,6 +3,7 @@ import type { ProjectCategory } from './types/portfolio.types';
 import { Navbar } from './sections/Navbar';
 import { Hero } from './sections/Hero';
 import { Projects } from './sections/Projects';
+import { Specialties } from './sections/Specialties';
 
 function App() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
@@ -16,6 +17,7 @@ function App() {
           activeCategory={activeCategory}
           onCategoryChange={setActiveCategory}
         />
+        <Specialties onSelectCategory={setActiveCategory} />
       </main>
     </>
   );

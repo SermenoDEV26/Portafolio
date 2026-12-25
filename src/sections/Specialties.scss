@@ -1,0 +1,121 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.specialties {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+
+    @include respond-below($bp-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.specialty-card {
+  @include dark-card($hoverable: true);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+
+  @include respond-below($bp-tablet) {
+    padding: 1.5rem;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $accent-lime;
+    background-color: $accent-lime-soft;
+    border: 1px solid rgba(204, 255, 0, 0.22);
+    border-radius: $radius-md;
+    margin-bottom: 1.35rem;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $text-primary;
+    margin-bottom: 0.7rem;
+  }
+
+  &__description {
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: $text-secondary;
+    margin-bottom: 1.35rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  &__bullet {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #d1d5db;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: $accent-lime;
+    }
+  }
+
+  &__footer {
+    margin-top: 1.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid $border-subtle;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $text-secondary;
+    transition: color $transition-fast;
+
+    svg {
+      color: $accent-lime;
+      transition: transform $transition-fast;
+    }
+
+    &:hover {
+      color: $text-primary;
+
+      svg {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+}
