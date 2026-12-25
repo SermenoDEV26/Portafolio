@@ -1,0 +1,252 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.hero {
+  padding-block: 5rem 6rem;
+  background-color: $bg-primary;
+
+  @include respond-below($bp-tablet) {
+    padding-block: 3rem 4rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 3.5rem;
+
+    @include respond-below($bp-desktop) {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  &__availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.9rem;
+    background-color: $surface-card;
+    border: 1px solid $border-subtle;
+    border-radius: 999px;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    color: $text-secondary;
+    margin-bottom: 1.5rem;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $accent-lime;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.75);
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $text-primary;
+    margin-bottom: 1.25rem;
+
+    span {
+      display: block;
+      color: $accent-lime;
+    }
+  }
+
+  &__summary {
+    max-width: 580px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: $text-secondary;
+    margin-bottom: 2rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__social-btn,
+  &__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem;
+    background-color: $surface-card;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-sm;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: border-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      border-color: $accent-lime;
+      color: $text-primary;
+    }
+  }
+
+  &__copy-btn--copied {
+    border-color: $accent-lime;
+    color: $accent-lime;
+    background-color: $accent-lime-soft;
+  }
+}
+
+.hero-card {
+  @include dark-card($hoverable: false);
+  position: relative;
+  padding: 1.75rem;
+
+  // Escuadras técnicas en verde lima
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -1px;
+    right: -1px;
+    border-top: 2px solid $accent-lime;
+    border-right: 2px solid $accent-lime;
+    border-top-right-radius: $radius-md;
+  }
+
+  &::after {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 2px solid $accent-lime;
+    border-left: 2px solid $accent-lime;
+    border-bottom-left-radius: $radius-md;
+  }
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__file {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: $text-secondary;
+
+    svg {
+      color: $accent-lime;
+    }
+  }
+
+  &__badge {
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: $accent-lime;
+    background-color: $accent-lime-soft;
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    padding: 0.15rem 0.5rem;
+    border-radius: $radius-sm;
+  }
+
+  &__identity {
+    margin-bottom: 1.25rem;
+  }
+
+  &__label {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $text-muted;
+    margin-bottom: 0.35rem;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: $text-primary;
+  }
+
+  &__metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__metric {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  &__icon {
+    color: $accent-lime;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  &__metric-label {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+
+  &__metric-value {
+    font-size: 0.9rem;
+    color: $text-primary;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+  }
+
+  &__chip {
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    color: $text-secondary;
+    background-color: $bg-primary;
+    border: 1px solid $border-subtle;
+    padding: 0.28rem 0.6rem;
+    border-radius: $radius-sm;
+  }
+}
