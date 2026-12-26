@@ -11,9 +11,9 @@ export const profileData: ProfileData = {
   degreeShort: '4.º año Ing. Informática — UCA',
   languages: 'Español (Nativo) · Inglés (B1)',
   location: 'El Salvador · Presencial / Remoto',
-  email: 'Sermenodev26@gmail.com',
-  githubUrl: 'https://github.com/tu-usuario', // Reemplazar con tu perfil real
-  linkedinUrl: 'https://linkedin.com/in/tu-usuario', // Reemplazar con tu perfil real
+  email: 'sermenodev26@gmail.com',
+  githubUrl: 'https://github.com/SermenoDEV26', // Reemplazar con tu perfil real
+  linkedinUrl: 'https://www.linkedin.com/feed/', // Reemplazar con tu perfil real
   cvPath: '/cv/CV-Daniel-Sermeno.pdf',
   coreStack: [
     'React',
